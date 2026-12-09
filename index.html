@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- ====== PRE-LAUNCH PASSWORD GATE ======
-  Remove this noindex line (and see gate.js) on launch day so the site
-  can be indexed/found normally. -->
-<meta name="robots" content="noindex, nofollow">
+<!-- Pre-launch password gate: entirely self-contained in gate.js (markup,
+     styles, noindex tag, and the on/off switch all live there). Toggle
+     with ./gate.sh on | ./gate.sh off — see that file for details. -->
+<script src="gate.js"></script>
 
 <title>aurea — Terapia Holística, Biodescodificación y Constelaciones Familiares en Chile | Carolina Rodríguez Hermosilla</title>
 <meta name="description" content="aurea · Carolina Rodríguez Hermosilla, Terapeuta Holística en Chile especialista en Biodescodificación y Constelaciones Familiares. Sesiones online y presenciales. Un espacio cálido para sanar patrones y recuperar el equilibrio.">
@@ -41,42 +41,16 @@
 
 <link rel="stylesheet" href="styles.css">
 
-<!-- ====== Google Analytics (placeholder) ======
-  Replace G-XXXXXXXXXX with your real GA4 Measurement ID to activate.
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<!-- ====== Google Tag Manager ====== -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9QFG5KN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
 </script>
-==================================================== -->
+<!-- ================================= -->
 </head>
 <body>
-
-<!-- ====== PRE-LAUNCH PASSWORD GATE ======
-  To remove the gate on launch day: delete this inline <script>, delete
-  the #password-gate block below, delete <script src="gate.js">, and
-  unwrap #site-content (or just leave the wrapper div — it's harmless
-  once nothing hides it). Also remove the noindex meta tag above. -->
-<script>
-  if (sessionStorage.getItem('aurea_unlocked') === '1') {
-    document.documentElement.classList.add('aurea-unlocked');
-  }
-</script>
-
-<div id="password-gate" class="password-gate">
-  <form id="password-gate-form" class="password-gate-card">
-    <img src="assets/aurea-mark.png" alt="aurea" class="password-gate-mark">
-    <h1>aurea</h1>
-    <p>Este sitio está en construcción. Ingresa la contraseña para verlo.</p>
-    <input type="password" id="password-gate-input" placeholder="Contraseña" autocomplete="off" required>
-    <button type="submit" class="btn btn-primary">Entrar</button>
-    <p class="password-gate-error" id="password-gate-error" hidden>Contraseña incorrecta. Intenta de nuevo.</p>
-  </form>
-</div>
-
-<div id="site-content">
 
 <a class="skip-link" href="#inicio">Saltar al contenido</a>
 
@@ -257,9 +231,6 @@
   </div>
 </footer>
 
-</div><!-- /#site-content -->
-
-<script src="gate.js"></script>
 <script src="quotes.js"></script>
 <script src="script.js"></script>
 </body>
