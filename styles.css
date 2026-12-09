@@ -1,0 +1,475 @@
+/* ==========================================================================
+   aurea — Grounded Organic brochure site
+   Mobile-first (≈80% traffic assumed mobile)
+   ========================================================================== */
+
+:root {
+  --alabaster: #F9F7F2;
+  --oatmeal: #EFECE4;
+  --charcoal: #2C2A29;
+  --sage: #6B7F72;
+  --sage-dark: #566b5e;
+  --clay: #B87A62;
+  --clay-dark: #a3684f;
+  --clay-darker: #8f5842; /* used for small/eyebrow text + button hover — passes WCAG AA on alabaster */
+
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --max-width: 1280px;
+  --radius: 18px;
+  --shadow-soft: 0 12px 32px rgba(44, 42, 41, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--alabaster);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  width: 100%;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  color: var(--charcoal);
+}
+
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 500; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+h3 { font-size: clamp(1.2rem, 2vw, 1.4rem); }
+
+p { margin: 0 0 1em; }
+
+a { color: inherit; text-decoration: none; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--clay-darker); /* clay-dark measured 4.22:1 on alabaster — fails AA at this size */
+  margin-bottom: 1em;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+}
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+  background: var(--clay);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  z-index: 999;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85em 1.7em;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn-primary {
+  /* clay-dark (not clay) so white button text clears WCAG AA contrast (4.5:1) */
+  background: var(--clay-dark);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(184, 122, 98, 0.35);
+}
+.btn-primary:hover { background: var(--clay-darker); transform: translateY(-1px); }
+
+.btn-link {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--sage-dark);
+  border-bottom: 1.5px solid var(--sage);
+  padding-bottom: 2px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(249, 247, 242, 0.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid rgba(44,42,41,0.06);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.7rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.brand-mark { width: 34px; height: 34px; object-fit: contain; }
+.brand-name {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--charcoal);
+}
+
+.main-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+.main-nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+.main-nav a:hover { color: var(--sage-dark); }
+.nav-cta {
+  background: var(--clay-dark);
+  color: #fff !important;
+  padding: 0.55em 1.2em;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.nav-cta:hover { background: var(--clay-darker); }
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--charcoal);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Hero ----------
+   Simple, centered, text-only — no competing image for now. */
+.hero {
+  padding: 3.5rem 1.5rem 4rem;
+  text-align: center;
+}
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.hero-copy {
+  margin: 0 auto;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: #4a4745;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Generic section ---------- */
+.section {
+  padding: 4rem 1.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.section-head {
+  margin: 0 0 2.5rem;
+}
+.section-head p { color: #4a4745; }
+
+/* ---------- Calm media (soft, lowered-contrast photo/video treatment) ----------
+   Wraps a single <img> or <video> so we can layer a translucent sage wash
+   on top (via ::after) without fighting object-fit/overflow on the media
+   element itself. Used anywhere a "busy" photo needs to feel quieter. */
+.calm-media {
+  position: relative;
+  overflow: hidden;
+}
+.calm-media img,
+.calm-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.55) contrast(0.93) brightness(1.04);
+}
+.calm-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(107, 127, 114, 0.22);
+  pointer-events: none;
+}
+
+/* ---------- Intro (Quiénes somos / Qué hacemos) ----------
+   A single flowing column (no split grid) — the pillars simply continue
+   the read as a loose wrapped row instead of a boxed second column. */
+.intro-flow {
+  max-width: none;
+}
+.intro-flow > p {
+  font-size: 1.05rem;
+  color: #4a4745;
+}
+.pillar-eyebrow { margin-top: 2.5rem; }
+.pillar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 2.5rem;
+}
+.pillar-item { flex: 1 1 220px; }
+.pillar-item h3 { margin-bottom: 0.3em; }
+.pillar-item p { color: #4a4745; margin-bottom: 1.2rem; font-size: 0.98rem; }
+
+/* ---------- Pillar photos ----------
+   One photo under each "Qué hacemos" item. 16:9, same calm filter as the
+   rest of the site. To adjust how a specific photo is cropped, just
+   change its `object-position` below (e.g. "50% 20%" shows more of the
+   top of the image, "50% 80%" shows more of the bottom). */
+.pillar-media {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+.pillar-media img { border-radius: var(--radius); }
+.pillar-media-holistica img { object-position: 50% 20%; }
+.pillar-media-constelaciones img { object-position: 50% 45%; }
+.pillar-media-biodescodificacion img { object-position: 50% 0%; }
+
+/* ---------- Así se vive un encuentro (photo + video) ----------
+   Stacked, full-width — video on top, photo below. Plain rounded
+   rectangles, no overlap/blob shapes. */
+.circle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.circle-media {
+  background: var(--oatmeal);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 16 / 9;
+}
+.circle-media video,
+.circle-media img { border-radius: var(--radius); }
+.circle-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+/* The <video> itself should stay fully clear once playing — only the
+   poster frame (before play) gets the calm wash. Toggled via script.js. */
+.circle-media.calm-media::after { transition: opacity 0.2s ease; }
+.circle-media.calm-media.is-playing::after { opacity: 0; }
+.circle-media.calm-media.is-playing video { filter: none; }
+
+/* ---------- Testimonios ---------- */
+.testimonial-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+.testimonial-card {
+  background: var(--oatmeal);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem;
+  margin: 0;
+}
+.testimonial-card blockquote {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--charcoal);
+}
+.testimonial-card figcaption {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sage-dark);
+}
+
+/* ---------- Connect / Redes ---------- */
+.connect-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+.connect-card {
+  background: var(--oatmeal);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.connect-card svg { color: var(--sage-dark); margin-bottom: 0.6rem; }
+.connect-card h3 { margin-bottom: 0.2em; }
+.connect-card p { color: #4a4745; margin-bottom: 0.9em; }
+.connect-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+.connect-cta {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--clay-darker);
+}
+.connect-whatsapp {
+  background: var(--sage);
+  color: var(--alabaster);
+}
+.connect-whatsapp svg, .connect-whatsapp .connect-cta { color: var(--alabaster); }
+.connect-whatsapp p { color: rgba(249,247,242,0.85); }
+
+/* ---------- Frase del día ----------
+   Deliberately plain (no card/background) so it reads as a quiet aside
+   near the end of the page rather than another boxed section. */
+.quote-of-day {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  text-align: center;
+}
+.quote-card {
+  max-width: 36em;
+  margin: 0 auto;
+}
+.quote-card .eyebrow { margin-bottom: 1rem; }
+.quote-card blockquote { margin: 0; }
+.quote-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.5;
+  color: #4a4745;
+  margin: 0 0 0.6em;
+}
+.quote-author {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--sage-dark);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--oatmeal);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+.footer-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.footer-mark {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 1rem;
+  object-fit: contain;
+}
+.footer-fine {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #4a4745;
+  max-width: 34em;
+  margin: 0 auto 0.75rem;
+}
+.footer-copy {
+  font-size: 0.78rem;
+  color: #70695f;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Tablet & Desktop breakpoints
+   ========================================================================== */
+@media (min-width: 640px) {
+  .connect-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 860px) {
+  .connect-grid { grid-template-columns: repeat(3, 1fr); }
+  .testimonial-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .menu-toggle { display: none; }
+  .main-nav { position: static; }
+}
+
+@media (max-width: 899px) {
+  /* The outer nav box has zero width/overflow:hidden when closed, so its
+     box never extends past the viewport edge — avoiding the classic
+     "off-canvas menu causes horizontal scroll/clipping" bug. The inner
+     wrapper holds the real (fixed) panel width and content. */
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 0;
+    overflow: hidden;
+    transition: width 0.25s ease;
+    z-index: 200;
+  }
+  .main-nav.open { width: min(78vw, 320px); }
+
+  .main-nav-inner {
+    width: min(78vw, 320px);
+    height: 100%;
+    background: var(--alabaster);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.12);
+  }
+  .main-nav a { font-size: 1.1rem; }
+  .nav-cta { width: 100%; text-align: center; }
+  .menu-toggle { display: flex; }
+}
