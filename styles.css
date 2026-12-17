@@ -436,7 +436,7 @@ a { color: inherit; text-decoration: none; }
 
 @media (min-width: 860px) {
   .connect-grid { grid-template-columns: repeat(3, 1fr); }
-  .testimonial-grid { grid-template-columns: repeat(3, 1fr); }
+  .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 900px) {
