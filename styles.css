@@ -262,10 +262,9 @@ a { color: inherit; text-decoration: none; }
 .pillar-eyebrow { margin-top: 2.5rem; }
 .pillar-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 2rem 2.5rem;
+  flex-direction: column;
+  gap: 2rem;
 }
-.pillar-item { flex: 1 1 220px; }
 .pillar-item h3 { margin-bottom: 0.3em; }
 .pillar-item p { color: #4a4745; margin-bottom: 1.2rem; font-size: 0.98rem; }
 
@@ -437,6 +436,21 @@ a { color: inherit; text-decoration: none; }
 @media (min-width: 860px) {
   .connect-grid { grid-template-columns: repeat(3, 1fr); }
   .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Three equal-height columns so the photos line up at the same vertical
+     spot regardless of how long each card's text runs. The <p> grows to
+     fill the leftover space above the photo; below this breakpoint (single
+     column) cards are left alone so text only takes the room it needs. */
+  .pillar-row {
+    flex-direction: row;
+    gap: 2rem 2.5rem;
+  }
+  .pillar-item {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pillar-item p { flex: 1 1 auto; }
 }
 
 @media (min-width: 900px) {
